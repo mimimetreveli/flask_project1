@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="p-5 mb-4 bg-dark text-white rounded text-center">
+    <h1 class="display-5">Sports Championships</h1>
+    <p>Explore legendary winners and tournaments</p>
+</div>
+
+<div class="container">
+
+    <h2 class="mb-3 mt-4">⚽ Football</h2>
+    <div class="row g-4">
+        {% for c in championships %}
+        {% if c["sport"] == "football" %}
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 h-100">
+                <img src="/static/images/{{ c['img'] }}" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">{{ c["title"] }}</h5>
+                    <p class="text-muted">{{ c["year"] }}</p>
+                    <a href="/championship/{{ c['id'] }}" class="btn btn-primary w-100">See more</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <h2 class="mb-3 mt-5">🏀 Basketball</h2>
+    <div class="row g-4">
+        {% for c in championships %}
+        {% if c["sport"] == "basketball" %}
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 h-100">
+                <img src="/static/images/{{ c['img'] }}" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">{{ c["title"] }}</h5>
+                    <p class="text-muted">{{ c["year"] }}</p>
+                    <a href="/championship/{{ c['id'] }}" class="btn btn-primary w-100">See more</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <h2 class="mb-3 mt-5">🎾 Tennis</h2>
+    <div class="row g-4">
+        {% for c in championships %}
+        {% if c["sport"] == "tennis" %}
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 h-100">
+                <img src="/static/images/{{ c['img'] }}" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">{{ c["title"] }}</h5>
+                    <p class="text-muted">{{ c["year"] }}</p>
+                    <a href="/championship/{{ c['id'] }}" class="btn btn-primary w-100">See more</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}
